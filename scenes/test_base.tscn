@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://materials/grid.gdshader" id="1_wxr5m"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="2_8cyuy"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_y2l1c"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="4_e2rhk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g0ur4"]
+render_priority = 0
+shader = ExtResource("1_wxr5m")
+shader_parameter/base_color = Color(0.22, 0.23, 0.24, 1)
+shader_parameter/line_color = Color(0.36, 0.38, 0.41, 1)
+shader_parameter/cell_size = 1.0
+shader_parameter/line_width = 0.015
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0qkf3"]
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wix7i"]
+size = Vector3(40, 0.5, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srhdb"]
+albedo_color = Color(0.55, 0.5, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_04klk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8hpjx"]
+albedo_color = Color(0.42, 0.47, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ocjxu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ro8vl"]
+albedo_color = Color(0.55, 0.5, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1f3y2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wklfx"]
+albedo_color = Color(0.42, 0.47, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bwnc8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nryid"]
+albedo_color = Color(0.55, 0.5, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8nn51"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtw6h"]
+albedo_color = Color(0.42, 0.47, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_117m4"]
+
+[sub_resource type="Environment" id="Environment_0bjrk"]
+background_mode = 1
+background_color = Color(0.14, 0.15, 0.17, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.57, 0.62, 1)
+ambient_light_energy = 0.6
+
+[node name="World" type="Node3D" unique_id=1115798589]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1506605075]
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1727210188]
+material_override = SubResource("ShaderMaterial_g0ur4")
+mesh = SubResource("PlaneMesh_0qkf3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1239900803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_wix7i")
+
+[node name="Props" type="Node3D" parent="." unique_id=460262274]
+
+[node name="Block1" type="MeshInstance3D" parent="Props" unique_id=1418752866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -5)
+material_override = SubResource("StandardMaterial3D_srhdb")
+mesh = SubResource("BoxMesh_04klk")
+
+[node name="Block2" type="MeshInstance3D" parent="Props" unique_id=1217783378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.5, -8)
+material_override = SubResource("StandardMaterial3D_8hpjx")
+mesh = SubResource("BoxMesh_ocjxu")
+
+[node name="Block3" type="MeshInstance3D" parent="Props" unique_id=488193890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.5, 6)
+material_override = SubResource("StandardMaterial3D_ro8vl")
+mesh = SubResource("BoxMesh_1f3y2")
+
+[node name="Block4" type="MeshInstance3D" parent="Props" unique_id=1461324222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.5, 7)
+material_override = SubResource("StandardMaterial3D_wklfx")
+mesh = SubResource("BoxMesh_bwnc8")
+
+[node name="Block5" type="MeshInstance3D" parent="Props" unique_id=704683703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -12)
+material_override = SubResource("StandardMaterial3D_nryid")
+mesh = SubResource("BoxMesh_8nn51")
+
+[node name="Block6" type="MeshInstance3D" parent="Props" unique_id=212200778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 0)
+material_override = SubResource("StandardMaterial3D_vtw6h")
+mesh = SubResource("BoxMesh_117m4")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1158063302]
+transform = Transform3D(0.81915206, 0.45198438, -0.35312894, 0, 0.6156615, 0.7880107, 0.57357645, -0.6455006, 0.5043204, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=142101707]
+environment = SubResource("Environment_0bjrk")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2042263991]
+transform = Transform3D(1, 0, 0, 0, 0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 0, 6, 2.8)
+fov = 50.0
+script = ExtResource("2_8cyuy")
+target_path = NodePath("../Player")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=844913383 instance=ExtResource("3_y2l1c")]
+collision_layer = 2
+script = ExtResource("4_e2rhk")

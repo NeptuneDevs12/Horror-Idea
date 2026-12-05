@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="PackedScene" path="res://player.glb" id="2_dqkch"]
+[ext_resource type="Script" path="res://scripts/proc_anim.gd" id="3_qlg0r"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tuyoq"]
+radius = 0.2
+height = 1.7
+
+[node name="Player" type="CharacterBody3D" unique_id=844913383]
+collision_layer = 2
+script = ExtResource("1_qhqgy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1225004996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_tuyoq")
+
+[node name="Visual" type="Node3D" parent="." unique_id=111573653]
+
+[node name="Model" type="Node3D" parent="Visual" unique_id=274908944 instance=ExtResource("2_dqkch")]
+transform = Transform3D(-0.155331, 0, -1.3579467e-08, 0, 0.155331, 0, 1.3579467e-08, 0, -0.155331, 0, 0.8813, 0)
+
+[node name="ProcAnim" type="Node3D" parent="." unique_id=855855277]
+script = ExtResource("3_qlg0r")
